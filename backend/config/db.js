@@ -8,6 +8,9 @@ const db = mysql.createPool({
   port: parseInt(process.env.DB_PORT) || 3306,
   waitForConnections: true,
   connectionLimit: 10,
+  dateStrings: ['DATE'],
+  // DB(UTC) 시각을 서버 PC 시간대와 상관없이 UTC 로 해석한다
+  timezone: 'Z',
 });
 
 module.exports = db.promise();

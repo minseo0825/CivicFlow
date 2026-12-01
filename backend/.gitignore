@@ -1,2 +1,7 @@
 node_modules/
 .env
+
+# 로컬 DB 백업 (개인정보 포함, 절대 커밋 금지)
+backups/
+*.dump.sql
+*.dump.sql.sha256

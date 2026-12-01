@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 
 const STAFF_NAV = [
@@ -26,6 +26,9 @@ const MANAGER_NAV = [
 export default function StaffSidebar({ page, setPage }) {
   const { user, logout } = useAuth();
   const [showPopup, setShowPopup] = useState(false);
+  const [photoFailed, setPhotoFailed] = useState(false);
+  useEffect(() => { setPhotoFailed(false); }, [user?.profile_image_url]);
+  const showPhoto = !!user?.profile_image_url && !photoFailed;
   const NAV = user?.role === 'manager' ? MANAGER_NAV : STAFF_NAV;
 
   return (
@@ -74,7 +77,16 @@ export default function StaffSidebar({ page, setPage }) {
         onClick={() => setShowPopup(v => !v)}
         style={{ cursor: 'pointer' }}
       >
-        <div className="su-av">{user?.name?.charAt(0)}</div>
+        <div className="su-av" style={showPhoto ? { overflow: 'hidden' } : undefined}>
+          {showPhoto ? (
+            <img
+              src={user.profile_image_url}
+              alt={`${user.name} 프로필`}
+              onError={() => setPhotoFailed(true)}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+          ) : user?.name?.charAt(0)}
+        </div>
         <div>
           <div className="su-name">{user?.name}</div>
           <div className="su-role">{user?.role === 'manager' ? '부서 관리자' : '민원 담당자'}</div>

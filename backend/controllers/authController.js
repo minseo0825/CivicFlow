@@ -7,11 +7,25 @@ const register = async (req, res) => {
   const { username, email, password, role, department_id } = req.body;
 
   try {
+    const userRole = role || 'CITIZEN';
+    const needsDepartment = userRole === 'OFFICER' || userRole === 'ADMIN';
+
+    // 담당자·부서 관리자는 실제 존재하는 소속 부서가 필수
+    if (needsDepartment) {
+      if (!department_id) {
+        return res.status(400).json({ message: '소속 부서를 선택해주세요.' });
+      }
+      const [depts] = await db.query('SELECT id FROM departments WHERE id = ?', [department_id]);
+      if (depts.length === 0) {
+        return res.status(400).json({ message: '존재하지 않는 부서입니다.' });
+      }
+    }
+
     const hashedPassword = await bcrypt.hash(password, 10);
 
     await db.query(
       'INSERT INTO users (username, email, password, role, department_id) VALUES (?, ?, ?, ?, ?)',
-      [username, email, hashedPassword, role || 'CITIZEN', department_id || null]
+      [username, email, hashedPassword, userRole, needsDepartment ? department_id : null]
     );
 
     res.status(201).json({ message: '회원가입 성공' });
@@ -55,7 +69,8 @@ const login = async (req, res) => {
         username: user.username,
         email: user.email,
         role: user.role,
-        department_id: user.department_id
+        department_id: user.department_id,
+        profile_image_url: user.profile_image_url ?? null
       }
     });
   } catch (err) {
@@ -67,7 +82,7 @@ const login = async (req, res) => {
 const getUsers = async (req, res) => {
   try {
     const [rows] = await db.query(
-      `SELECT u.id, u.username, u.email, u.role, u.department_id, d.dept_name
+      `SELECT u.id, u.username, u.email, u.role, u.department_id, d.dept_name, u.profile_image_url
        FROM users u
        LEFT JOIN departments d ON u.department_id = d.id`
     );

@@ -17,7 +17,7 @@ export default function Result() {
 
   const fetchMyComplaints = async () => {
     try {
-      const token = localStorage.getItem('civicflow_token');
+      const token = sessionStorage.getItem('civicflow_token');
       const res = await fetch(`${BASE_URL}/complaints/mine`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });

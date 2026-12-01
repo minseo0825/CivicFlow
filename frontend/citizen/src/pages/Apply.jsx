@@ -55,7 +55,7 @@ export default function Apply() {
     }
     setLoading(true);
     try {
-      const token = localStorage.getItem('civicflow_token');
+      const token = sessionStorage.getItem('civicflow_token');
       const formData = new FormData();
       formData.append('title', title);
       formData.append('content', content);

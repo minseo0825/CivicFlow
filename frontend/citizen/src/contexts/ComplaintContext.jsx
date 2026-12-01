@@ -1,10 +1,9 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { API_BASE_URL as BASE_URL } from '../config/api';
 
 const ComplaintContext = createContext(null);
 
-const BASE_URL = 'https://civicflow-production.up.railway.app/api';
-
-const getToken = () => localStorage.getItem('civicflow_token');
+const getToken = () => sessionStorage.getItem('civicflow_token');
 
 export function ComplaintProvider({ children }) {
   const [complaints, setComplaints] = useState([]);

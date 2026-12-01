@@ -3,7 +3,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useComplaints } from '../../contexts/ComplaintContext';
 
 const BASE_URL = 'https://civicflow-production.up.railway.app/api';
-const getToken = () => localStorage.getItem('civicflow_token');
+const getToken = () => sessionStorage.getItem('civicflow_token');
 
 export default function Class() {
   const { user } = useAuth();

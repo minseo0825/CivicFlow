@@ -4,10 +4,12 @@ import StaffSidebar from '../../components/staff/StaffSidebar';
 import StaffTopbar from '../../components/staff/StaffTopbar';
 import Toast from '../../components/staff/Toast';
 import Dash from './Dash';
+import ManagerDash from './ManagerDash';
 import List from './List';
 import Detail from './Detail';
 import Class from './Class';
 import Stats from './Stats';
+import DeptStats from './DeptStats';
 import Notice from './Notice';
 import Setting from './Setting';
 import Chat from './Chat';
@@ -43,11 +45,13 @@ export default function StaffLayout({ onLogout }) {
 
   const pageMap = {
     inbox:      <Inbox />,
-    dash:       <Dash setPage={setPage} />,
+    dash:       user?.role === 'manager'
+                  ? <ManagerDash setPage={setPage} goToDetail={goToDetail} />
+                  : <Dash setPage={setPage} goToDetail={goToDetail} />,
     list:       <List setPage={setPage} goToDetail={goToDetail} />,
     detail:     <Detail setPage={setPage} showToast={showToast} complaintId={selectedComplaintId} />,
     class:      <Class showToast={showToast} />,
-    stats:      <Stats />,
+    stats:      user?.role === 'manager' ? <DeptStats /> : <Stats />,
     notice:     <Notice showToast={showToast} />,
     setting:    <Setting showToast={showToast} theme={theme} setTheme={setTheme} />,
     chat:       <Chat />,

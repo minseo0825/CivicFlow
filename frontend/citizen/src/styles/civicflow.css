@@ -766,3 +766,191 @@ body.dark-theme #app-staff .s-card,.dark-theme .s-tbl-wrap,.dark-theme .s-stat,.
 body.dark-theme #app-staff .s-tbl th,.dark-theme .s-tbl-info,.dark-theme .s-set-sidebar,.dark-theme .s-set-content{background:#1e2f42!important;color:#8094a8!important;border-color:#2d3f56!important}
 body.dark-theme #app-staff .s-tbl td{color:#c8d8ea!important;border-color:#2d3f56!important}
 body.dark-theme #app-staff .s-dash-title,.dark-theme .sp-title,.dark-theme .s-set-title,.dark-theme .s-detail-title-row h2{color:#e8f0fb!important}
+
+/* ════════════════════════════════════════
+   민원 담당자 대시보드 (staff Dash)
+════════════════════════════════════════ */
+.staff-dash-wrap { display:flex; flex-direction:column; gap:18px; }
+
+/* 페이지 헤더 */
+.dash-page-header { display:flex; justify-content:space-between; align-items:flex-end; }
+.s-dash-desc { font-size:13px; color:#778090; margin-top:2px; }
+.dash-today-label { font-size:13px; color:#778090; font-weight:600; }
+
+/* 통계 카드 — 클릭 가능 */
+.stat-clickable { cursor:pointer; transition:transform .15s, box-shadow .15s; }
+.stat-clickable:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,0.09); }
+.stat-icon-row { margin-bottom:6px; }
+.stat-icon { font-size:18px; }
+
+/* 중단 행: 캘린더 + 처리현황 */
+.dash-mid-row { display:grid; grid-template-columns:1fr 300px; gap:16px; }
+
+/* 캘린더 카드 */
+.dash-cal-card { padding:20px 22px; }
+.dash-cal-body { display:grid; grid-template-columns:260px 1fr; gap:20px; }
+
+/* 캘린더 본체 */
+.dash-cal { flex-shrink:0; }
+.dash-cal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.cal-title { font-size:14px; font-weight:800; color:#172238; }
+.cal-nav-btn {
+  width:26px; height:26px; border:1px solid #e2e6ec; border-radius:5px;
+  background:#fff; cursor:pointer; font-size:15px; color:#374151;
+  display:flex; align-items:center; justify-content:center;
+  font-family:inherit; transition:border-color .15s;
+}
+.cal-nav-btn:hover { border-color:#1555a4; color:#1555a4; }
+.cal-week-row { display:grid; grid-template-columns:repeat(7,1fr); margin-bottom:4px; }
+.cal-week-label { text-align:center; font-size:11px; font-weight:700; color:#9ca3af; padding:4px 0; }
+.cal-week-label.sun { color:#e23b45; }
+.cal-week-label.sat { color:#1555a4; }
+.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:1px; }
+.cal-cell {
+  position:relative; display:flex; flex-direction:column; align-items:center;
+  padding:5px 2px 4px; border-radius:5px; cursor:pointer;
+  min-height:34px; transition:background .12s;
+}
+.cal-cell:hover { background:#f0f7ff; }
+.cal-cell.other-month { opacity:.35; cursor:default; }
+.cal-cell.other-month:hover { background:transparent; }
+.cal-cell.today .cal-day-num {
+  background:#1555a4; color:#fff; border-radius:50%;
+  width:22px; height:22px; display:flex; align-items:center; justify-content:center;
+}
+.cal-cell.selected { background:#e8f0fb; }
+.cal-cell.selected .cal-day-num { font-weight:800; color:#1555a4; }
+.cal-cell.today.selected .cal-day-num,
+.cal-cell.today.sun .cal-day-num,
+.cal-cell.today.sat .cal-day-num { color:#fff; }
+.cal-cell.sun .cal-day-num { color:#e23b45; }
+.cal-cell.sat .cal-day-num { color:#1555a4; }
+.cal-day-num { font-size:12px; font-weight:600; color:#374151; line-height:22px; }
+.cal-dots { display:flex; gap:2px; justify-content:center; margin-top:2px; }
+.cal-dot { width:5px; height:5px; border-radius:50%; display:inline-block; }
+
+/* 캘린더 오른쪽: 일정 상세 */
+.dash-cal-detail { display:flex; flex-direction:column; gap:10px; min-height:200px; }
+.cal-detail-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding-bottom:8px; border-bottom:1px solid #f0f2f5;
+}
+.cal-detail-date { font-size:13px; font-weight:800; color:#172238; }
+.cal-add-btn {
+  font-size:12px; font-weight:700; color:#1555a4;
+  background:none; border:1px solid #c5d9f5; border-radius:5px;
+  padding:4px 10px; cursor:pointer; font-family:inherit; transition:all .15s;
+}
+.cal-add-btn:hover { background:#e8f0fb; }
+
+/* 오늘 요약 */
+.cal-today-summary { display:flex; flex-direction:column; gap:5px; padding:10px 12px; background:#f7f8fa; border-radius:7px; }
+.cal-summary-item { display:flex; align-items:center; gap:7px; font-size:12px; color:#374151; }
+.sum-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.cal-today-total {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:5px; padding-top:7px; border-top:1px solid #e2e6ec;
+  font-size:12px; font-weight:700; color:#374151;
+}
+.cal-total-num { font-size:18px; font-weight:800; color:#172238; }
+
+/* 일정 목록 */
+.cal-sched-list { display:flex; flex-direction:column; gap:6px; }
+.cal-empty { font-size:12px; color:#b0b8c4; text-align:center; padding:20px 0; }
+.cal-sched-item {
+  display:flex; align-items:center; gap:8px; padding:8px 10px;
+  border:1px solid #e2e6ec; border-radius:7px; cursor:pointer;
+  transition:border-color .12s, background .12s;
+}
+.cal-sched-item:hover { border-color:#1555a4; background:#f7faff; }
+.sched-type-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.sched-item-body { flex:1; min-width:0; }
+.sched-item-title { font-size:12px; font-weight:700; color:#374151; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sched-item-memo { font-size:11px; color:#9ca3af; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sched-type-badge { font-size:10px; font-weight:700; white-space:nowrap; flex-shrink:0; }
+
+/* 처리 현황 카드 */
+.dash-status-card { display:flex; flex-direction:column; }
+.dash-donut-wrap { display:flex; flex-direction:column; align-items:center; gap:16px; flex:1; justify-content:center; }
+.dash-donut-legend { width:100%; display:flex; flex-direction:column; gap:10px; }
+.legend-row { display:flex; align-items:center; gap:8px; font-size:13px; }
+.legend-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.legend-label { flex:1; color:#374151; }
+.legend-val { font-weight:800; color:#172238; }
+
+/* 하단 행 */
+.dash-bot-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+/* 민원 테이블 */
+.dash-complaint-tbl .complaint-title-cell { max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* 알림 */
+.noti-badge-count {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:18px; height:18px; padding:0 5px;
+  background:#e23b45; color:#fff; border-radius:9px;
+  font-size:10px; font-weight:800; margin-left:6px;
+}
+.noti-list { display:flex; flex-direction:column; }
+.noti-item {
+  display:flex; align-items:flex-start; gap:10px; padding:11px 0;
+  border-bottom:1px solid #f0f2f5; cursor:pointer; transition:background .12s;
+  position:relative;
+}
+.noti-item:last-child { border-bottom:none; }
+.noti-item:hover { background:#fafbfd; }
+.noti-item.unread { background:#fafcff; }
+.noti-icon { font-size:18px; flex-shrink:0; margin-top:1px; }
+.noti-body { flex:1; min-width:0; }
+.noti-title { font-size:12px; font-weight:700; color:#172238; }
+.noti-desc { font-size:11px; color:#778090; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.noti-time { font-size:10px; color:#b0b8c4; margin-top:3px; }
+.noti-unread-dot {
+  width:7px; height:7px; border-radius:50%; background:#1555a4;
+  flex-shrink:0; margin-top:5px;
+}
+
+/* 일정 추가/수정 모달 */
+.dash-modal-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.35);
+  display:flex; align-items:center; justify-content:center; z-index:1000;
+}
+.dash-modal {
+  background:#fff; border-radius:12px; padding:28px 28px 20px;
+  width:400px; max-width:95vw; box-shadow:0 8px 32px rgba(0,0,0,0.18);
+}
+.dash-modal-title { font-size:16px; font-weight:800; color:#172238; margin-bottom:18px; }
+.dash-modal .sf-fg { margin-bottom:14px; display:flex; flex-direction:column; gap:5px; }
+.dash-modal .sf-fg label { font-size:12px; font-weight:700; color:#374151; }
+.dash-modal .sf-fg input,
+.dash-modal .sf-fg select,
+.dash-modal .sf-fg textarea {
+  padding:9px 12px; border:1px solid #d1d5db; border-radius:6px;
+  font-size:13px; font-family:inherit; color:#374151; background:#fafbfc; outline:none;
+  transition:border-color .15s;
+}
+.dash-modal .sf-fg input:focus,
+.dash-modal .sf-fg select:focus,
+.dash-modal .sf-fg textarea:focus { border-color:#1555a4; background:#fff; }
+.dash-modal .sf-fg textarea { resize:vertical; }
+.dash-modal .req { color:#e23b45; }
+.dash-modal-footer { display:flex; justify-content:flex-end; gap:8px; margin-top:8px; }
+.sf-btn-del {
+  margin-right:auto; padding:8px 16px; border:1px solid #fca5a5;
+  background:#fff; color:#e23b45; border-radius:6px; font-size:13px;
+  font-weight:700; cursor:pointer; font-family:inherit; transition:all .15s;
+}
+.sf-btn-del:hover { background:#fef2f2; }
+.sf-btn-cancel {
+  padding:8px 18px; border:1px solid #e2e6ec; background:#fff;
+  color:#374151; border-radius:6px; font-size:13px; font-weight:700;
+  cursor:pointer; font-family:inherit; transition:all .15s;
+}
+.sf-btn-cancel:hover { border-color:#9ca3af; }
+.sf-btn-ok {
+  padding:8px 20px; border:none; background:#1555a4; color:#fff;
+  border-radius:6px; font-size:13px; font-weight:700;
+  cursor:pointer; font-family:inherit; transition:background .15s;
+}
+.sf-btn-ok:hover { background:#0d3a7a; }
+.sf-btn-ok:disabled, .sf-btn-cancel:disabled, .sf-btn-del:disabled { opacity:.5; cursor:not-allowed; }

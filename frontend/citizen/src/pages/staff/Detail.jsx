@@ -4,7 +4,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import StaffModal from '../../components/staff/StaffModal';
 
 const BASE_URL = 'https://civicflow-production.up.railway.app/api';
-const getToken = () => localStorage.getItem('civicflow_token');
+const getToken = () => sessionStorage.getItem('civicflow_token');
 
 export default function Detail({ setPage, showToast, complaintId }) {
   const { complaints, updateComplaintStatus, completeComplaint, fetchComplaints } = useComplaints();

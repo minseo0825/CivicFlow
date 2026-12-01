@@ -1,0 +1,72 @@
+/* 업무 체크리스트 전용 스타일 (wc- 접두사: 다른 화면에 영향 없음) */
+/* 카드 높이는 같은 행의 캘린더 카드가 정한다: 내용은 절대 위치라 카드를 늘리지 못한다 */
+.s-card.wc-card { position:relative; padding:0; min-height:460px; overflow:hidden; --wc-navy:#172238; --wc-blue:#1555a4; --wc-line:#e2e6ec; }
+.wc-card * { box-sizing:border-box; }
+.wc-inner { position:absolute; inset:0; display:flex; flex-direction:column; gap:10px; padding:18px 18px 16px; min-height:0; }
+
+.wc-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-shrink:0; }
+.wc-title { font-size:14px; font-weight:800; color:var(--wc-navy); white-space:nowrap; }
+.wc-date { font-size:12px; font-weight:700; color:var(--wc-blue); white-space:nowrap; }
+
+/* 달성률 */
+.wc-progress { flex-shrink:0; padding:10px 12px; background:#f7f8fa; border-radius:8px; }
+.wc-progress-row { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:7px; }
+.wc-progress-label { font-size:12px; color:#374151; font-weight:700; white-space:nowrap; }
+.wc-progress-label strong { font-size:15px; font-weight:800; color:var(--wc-navy); margin-left:2px; }
+.wc-progress-count { font-size:11px; color:#6b7a8d; white-space:nowrap; }
+.wc-bar { height:8px; border-radius:4px; background:#e2e6ec; overflow:hidden; }
+.wc-bar-fill { height:100%; border-radius:4px; background:var(--wc-blue); transition:width .25s ease; }
+
+/* 업무 추가 */
+.wc-add { display:flex; gap:6px; flex-shrink:0; }
+.wc-add-input, .wc-edit-input {
+  flex:1; min-width:0; height:32px; padding:0 10px; border:1px solid var(--wc-line); border-radius:6px;
+  font-size:12px; font-family:inherit; color:#172238; background:#fff; outline:none;
+}
+.wc-add-input:focus, .wc-edit-input:focus { border-color:var(--wc-blue); }
+.wc-add-btn {
+  flex-shrink:0; height:32px; padding:0 12px; border:none; border-radius:6px; background:var(--wc-navy);
+  color:#fff; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; transition:background .12s;
+}
+.wc-add-btn:hover:not(:disabled) { background:#0d1626; }
+.wc-add-btn:disabled { opacity:.45; cursor:not-allowed; }
+.wc-error { flex-shrink:0; font-size:12px; color:#e23b45; line-height:1.4; }
+.wc-link { margin-left:8px; border:none; background:none; color:#e23b45; font-size:12px; text-decoration:underline; cursor:pointer; font-family:inherit; }
+
+/* 목록: 이 영역만 스크롤 */
+.wc-list { flex:1; min-height:0; overflow-y:auto; padding-right:2px; }
+.wc-list::-webkit-scrollbar { width:6px; }
+.wc-list::-webkit-scrollbar-thumb { background:#d5dbe3; border-radius:3px; }
+.wc-section { display:flex; align-items:center; gap:6px; margin:4px 0 6px; font-size:12px; font-weight:800; color:var(--wc-navy); }
+.wc-section span { min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:#e8f0fb; color:var(--wc-blue); font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; }
+.wc-none { padding:6px 2px 10px; font-size:12px; color:#9aa3b0; }
+.wc-empty { padding:28px 0; text-align:center; font-size:13px; color:#9aa3b0; }
+.wc-items { list-style:none; margin:0 0 8px; padding:0; display:flex; flex-direction:column; gap:4px; }
+.wc-item { display:flex; align-items:center; gap:8px; min-height:34px; padding:4px 8px; border:1px solid var(--wc-line); border-radius:6px; background:#fff; transition:background .12s; }
+.wc-item:hover { background:#f7faff; }
+.wc-check { width:15px; height:15px; margin:0; flex-shrink:0; accent-color:var(--wc-navy); cursor:pointer; }
+.wc-item-title { flex:1; min-width:0; font-size:12px; font-weight:600; color:var(--wc-navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.wc-item.done .wc-item-title { color:#9aa3b0; text-decoration:line-through; font-weight:500; }
+.wc-item.done { background:#fafbfc; }
+.wc-act { flex-shrink:0; border:none; background:none; padding:2px 3px; font-size:11px; font-weight:600; color:#6b7a8d; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.wc-act:hover { color:var(--wc-blue); }
+.wc-act.del:hover { color:#e23b45; }
+
+/* 메모: 하단 고정 */
+.wc-memo { flex-shrink:0; display:flex; flex-direction:column; gap:6px; padding-top:10px; border-top:1px solid #f0f2f5; }
+.wc-memo-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; min-height:16px; }
+.wc-memo-title { font-size:12px; font-weight:800; color:var(--wc-navy); white-space:nowrap; }
+.wc-memo-state { font-size:11px; color:#6b7a8d; text-align:right; }
+.wc-memo-state.err { color:#e23b45; }
+.wc-memo-text {
+  width:100%; height:64px; padding:8px 10px; border:1px solid var(--wc-line); border-radius:6px; resize:none;
+  font-size:12px; line-height:1.5; font-family:inherit; color:#172238; background:#fff; outline:none;
+}
+.wc-memo-text:focus { border-color:var(--wc-blue); }
+.wc-memo-text:disabled { background:#f7f8fa; }
+.wc-memo-btn {
+  align-self:flex-end; height:28px; padding:0 14px; border:1px solid var(--wc-navy); border-radius:6px; background:#fff;
+  color:var(--wc-navy); font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; transition:background .12s, color .12s;
+}
+.wc-memo-btn:hover:not(:disabled) { background:var(--wc-navy); color:#fff; }
+.wc-memo-btn:disabled { opacity:.4; cursor:not-allowed; }

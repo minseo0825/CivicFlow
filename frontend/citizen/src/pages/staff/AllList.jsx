@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useComplaints } from '../../contexts/ComplaintContext';
 
 const BASE_URL = 'https://civicflow-production.up.railway.app/api';
-const getToken = () => localStorage.getItem('civicflow_token');
+const getToken = () => sessionStorage.getItem('civicflow_token');
 
 export default function AllList({ goToDetail }) {
   const { complaints, fetchComplaints } = useComplaints();

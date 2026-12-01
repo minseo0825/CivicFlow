@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useComplaints } from '../../contexts/ComplaintContext';
+import Avatar from '../../components/staff/Avatar';
 
 const BASE_URL = 'https://civicflow-production.up.railway.app/api';
-const getToken = () => localStorage.getItem('civicflow_token');
+const getToken = () => sessionStorage.getItem('civicflow_token');
 
 export default function Team() {
   const { complaints } = useComplaints();
@@ -94,7 +95,11 @@ export default function Team() {
                         onClick={() => setSelectedStaff(s)}
                         style={{ cursor: 'pointer', background: selectedStaff?.id === s.id ? '#f0f5ff' : 'transparent' }}
                       >
-                        <td style={{ fontWeight: 600 }}>{s.username}</td>
+                        <td style={{ fontWeight: 600 }}>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                            <Avatar name={s.username} src={s.profile_image_url} size={26} />{s.username}
+                          </span>
+                        </td>
                         <td>
                           <span style={{ fontSize: '12px', background: s.dept_name ? '#e9f1fc' : '#f3f4f6', color: s.dept_name ? '#1555a4' : '#9ca3af', padding: '2px 8px', borderRadius: '10px' }}>
                             {s.dept_name || '미배정'}
@@ -129,7 +134,9 @@ export default function Team() {
               <button onClick={() => setSelectedStaff(null)} style={{ background: 'none', border: '1px solid #d1d5db', borderRadius: '4px', padding: '4px 8px', fontSize: '12px', cursor: 'pointer' }}>닫기</button>
             </div>
             <div style={{ background: '#f7f8fa', borderRadius: '8px', padding: '16px', marginBottom: '16px' }}>
-              <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px' }}>{selectedStaff.username}</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '14px', fontWeight: 700, marginBottom: '8px' }}>
+                <Avatar name={selectedStaff.username} src={selectedStaff.profile_image_url} size={40} />{selectedStaff.username}
+              </div>
               <div style={{ fontSize: '13px', color: '#374151' }}>
                 <div><strong>부서:</strong> {selectedStaff.dept_name || '미배정'}</div>
                 <div><strong>이메일:</strong> {selectedStaff.email}</div>

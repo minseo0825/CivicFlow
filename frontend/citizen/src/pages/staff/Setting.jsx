@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import StaffModal from '../../components/staff/StaffModal';
+import ProfilePhotoEditor from '../../components/staff/ProfilePhotoEditor';
 
 const PANELS = [
   { id:'account', label:'계정 관리' },
@@ -46,7 +47,7 @@ export default function Setting({ showToast, theme, setTheme }) {
             <>
               <div className="s-set-title">계정 정보</div>
               <div className="s-profile-row">
-                <div className="s-av">{user?.name?.charAt(0)}</div>
+                <ProfilePhotoEditor />
                 <div className="s-profile-info">
                   <div className="pi-name">{user?.name}</div>
                   <div className="pi-email">{user?.email}</div>

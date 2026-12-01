@@ -77,7 +77,7 @@ export default function AIPhoto() {
     }
     setIsAnalyzing(true);
     try {
-      const token = localStorage.getItem('civicflow_token');
+      const token = sessionStorage.getItem('civicflow_token');
       const res = await fetch(`${BASE_URL}/complaints/generate-content`, {
         method: 'POST',
         headers: {
@@ -130,7 +130,7 @@ export default function AIPhoto() {
     if (!window.confirm('민원을 접수하시겠습니까?')) return;
 
     try {
-      const token = localStorage.getItem('civicflow_token');
+      const token = sessionStorage.getItem('civicflow_token');
       const formData = new FormData();
       formData.append('title', title);
       formData.append('content', content);

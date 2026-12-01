@@ -42,7 +42,7 @@ function RegisterSteps({ onLoginClick }) {
       setError('비밀번호가 일치하지 않습니다.');
       return;
     }
-    if (form.role === 'OFFICER' && !form.department_id) {
+    if ((form.role === 'OFFICER' || form.role === 'ADMIN') && !form.department_id) {
       setError('부서를 선택해주세요.');
       return;
     }
@@ -52,7 +52,7 @@ function RegisterSteps({ onLoginClick }) {
       email: form.email,
       password: form.password,
       role: form.role,
-      department_id: form.department_id || null
+      department_id: form.role === 'CITIZEN' ? null : (form.department_id || null)
     });
     setLoading(false);
     if (result.success) {
@@ -112,7 +112,7 @@ function RegisterSteps({ onLoginClick }) {
             </select>
           </div>
 
-          {form.role === 'OFFICER' && (
+          {(form.role === 'OFFICER' || form.role === 'ADMIN') && (
             <div className="reg-form-group">
               <label>소속 부서 <span className="req">*</span></label>
               <select name="department_id" value={form.department_id} onChange={handleChange}>
