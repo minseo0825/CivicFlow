@@ -1,0 +1,204 @@
+/* 부서 통계·분석 페이지 전용 스타일 (ds- 접두사, 다른 화면에 영향 없음) */
+.ds-page { --ds-navy:#172238; --ds-blue:#1555a4; --ds-line:#e2e6ec; --ds-mute:#778090; display:flex; flex-direction:column; gap:16px; }
+.ds-page * { box-sizing:border-box; }
+
+/* 상단: 제목 / 기간 / 엑셀 */
+.ds-head { margin-bottom:2px; display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+.ds-title { font-size:20px; font-weight:800; letter-spacing:-.5px; color:var(--ds-navy); margin:0 0 4px; }
+.ds-sub { font-size:13px; color:var(--ds-mute); }
+.ds-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ds-presets { display:flex; border:1px solid #cfd6df; border-radius:8px; overflow:hidden; background:#fff; }
+.ds-presets button { border:0; border-right:1px solid #e2e6ec; background:#fff; padding:8px 13px; font-size:13px; color:#374151; cursor:pointer; font-family:inherit; }
+.ds-presets button:last-child { border-right:0; }
+.ds-presets button:hover { background:#f3f6fa; }
+.ds-presets button.on { background:var(--ds-navy); color:#fff; font-weight:700; }
+.ds-dates { display:flex; align-items:center; gap:6px; font-size:13px; color:#9aa3b0; }
+.ds-dates input { border:1px solid #cfd6df; border-radius:8px; padding:7px 9px; font-size:13px; font-family:inherit; color:#374151; background:#fff; }
+.ds-dates input:focus { outline:none; border-color:var(--ds-blue); }
+.ds-btn { border:1px solid #cfd6df; background:#fff; color:#374151; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.ds-btn:hover:not(:disabled) { background:#f3f6fa; }
+.ds-btn.primary { background:var(--ds-navy); border-color:var(--ds-navy); color:#fff; }
+.ds-btn.primary:hover:not(:disabled) { background:#22324f; }
+.ds-btn:disabled { opacity:.6; cursor:default; }
+.ds-link { border:0; background:none; color:var(--ds-blue); cursor:pointer; font-size:13px; margin-left:8px; text-decoration:underline; font-family:inherit; }
+.ds-rangebar { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--ds-mute); }
+.ds-banner { padding:10px 14px; border-radius:8px; font-size:13px; }
+.ds-banner.error { background:#fdecee; color:#b3262f; border:1px solid #f5c2c7; }
+.ds-banner.warn { background:#fff7e0; color:#8a5a00; border:1px solid #f3dfa2; }
+.ds-loading-dim { opacity:.55; pointer-events:none; transition:opacity .15s; }
+
+/* KPI 카드 6개 한 줄 */
+.ds-kpis { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:12px; }
+.ds-kpi { padding:16px 16px 14px; display:flex; flex-direction:column; gap:6px; min-height:132px; }
+.ds-kpi-top { display:flex; align-items:center; justify-content:space-between; }
+.ds-kpi-label { font-size:13px; font-weight:700; color:#4b5563; }
+.ds-kpi-icon { width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; background:#e8f0fb; color:var(--ds-blue); flex:none; }
+.ds-kpi-icon.green { background:#e6f4ea; color:#15803d; }
+.ds-kpi-icon.amber { background:#fef3c7; color:#b45309; }
+.ds-kpi-icon.red { background:#fdecee; color:#c62832; }
+.ds-kpi-icon.slate { background:#eef1f5; color:#516074; }
+.ds-kpi-value { font-size:26px; font-weight:800; color:var(--ds-navy); letter-spacing:-.5px; line-height:1.15; }
+.ds-kpi-value small { font-size:14px; font-weight:700; margin-left:2px; }
+.ds-kpi-value.nodata { font-size:17px; color:#9aa3b0; font-weight:700; padding:5px 0; }
+.ds-kpi-desc { font-size:12px; color:var(--ds-mute); line-height:1.4; }
+.ds-delta { font-size:12px; font-weight:700; margin-top:auto; color:#6b7a8d; }
+.ds-delta.good { color:#15803d; }
+.ds-delta.bad { color:#c62832; }
+.ds-delta.none { color:#9aa3b0; font-weight:500; }
+.ds-delta span { display:block; font-weight:500; color:#9aa3b0; margin-top:1px; }
+
+/* 카드 공통 */
+.ds-card { padding:18px 20px; }
+.ds-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px; }
+.ds-card-title { font-size:15px; font-weight:800; color:var(--ds-navy); }
+.ds-card-sub { font-size:12px; color:var(--ds-mute); margin-top:3px; line-height:1.45; }
+.ds-seg { display:flex; border:1px solid #cfd6df; border-radius:8px; overflow:hidden; flex:none; }
+.ds-seg button { border:0; border-right:1px solid #e2e6ec; background:#fff; padding:6px 12px; font-size:12px; color:#374151; cursor:pointer; font-family:inherit; }
+.ds-seg button:last-child { border-right:0; }
+.ds-seg button.on { background:var(--ds-blue); color:#fff; font-weight:700; }
+.ds-seg button:disabled { color:#c3cad4; cursor:not-allowed; background:#f7f8fa; }
+
+/* 3개 카드 동일 높이 */
+.ds-trio { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; align-items:stretch; }
+.ds-trio .ds-card { display:flex; flex-direction:column; height:400px; overflow:hidden; }
+.ds-trio .ds-card-body { flex:1; min-height:0; display:flex; flex-direction:column; }
+
+.ds-empty { text-align:center; color:#9aa3b0; font-size:13px; padding:40px 12px; }
+.ds-empty.small { padding:16px 12px; }
+.ds-empty.ds-error { color:#b3262f; }
+.ds-nodata { color:#9aa3b0; font-size:12px; }
+.ds-bad { color:#c62832; font-weight:700; }
+
+/* 선 그래프 · 공통 차트 */
+.ds-chart-wrap { position:relative; width:100%; }
+.ds-svg { width:100%; height:auto; display:block; }
+.ds-bars .ds-svg { height:100%; flex:1; min-height:0; }
+.ds-key { display:flex; gap:16px; font-size:12px; color:#4b5563; margin-bottom:6px; }
+.ds-key i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; }
+.ds-tip { position:absolute; top:8px; pointer-events:none; background:var(--ds-navy); color:#fff; border-radius:8px; padding:8px 11px; font-size:12px; line-height:1.6; z-index:5; white-space:nowrap; box-shadow:0 4px 14px rgba(0,0,0,.2); }
+.ds-tip-title { font-weight:800; margin-bottom:2px; }
+.ds-tip-row strong { margin-left:4px; }
+.ds-chart-note { font-size:12px; color:var(--ds-mute); margin-top:8px; }
+
+/* 도넛 / 막대 */
+.ds-donut { display:flex; flex-direction:column; gap:12px; flex:1; min-height:0; }
+.ds-donut-top { font-size:12px; color:var(--ds-mute); text-align:center; }
+.ds-donut-top strong { color:var(--ds-navy); }
+.ds-donut-body { display:flex; flex-direction:column; align-items:center; gap:10px; flex:1; min-height:0; }
+.ds-donut-svg { width:136px; height:136px; flex:none; }
+.ds-legend { list-style:none; margin:0; padding:0 4px 0 0; width:100%; flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:7px; }
+.ds-legend li { display:flex; align-items:center; gap:8px; font-size:12px; color:#374151; padding:2px 4px; border-radius:4px; }
+.ds-legend li.on { background:#f3f6fa; }
+.ds-legend li i { width:10px; height:10px; border-radius:3px; flex:none; }
+.ds-legend-name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ds-legend-val { color:#6b7a8d; }
+.ds-legend-pct { width:50px; text-align:right; font-weight:700; }
+.ds-bars { flex:1; min-height:0; display:flex; flex-direction:column; gap:8px; }
+.ds-bars-note { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; color:var(--ds-mute); }
+.ds-bars-note strong { color:var(--ds-navy); font-size:14px; }
+.ds-bars-note .good { color:#15803d; font-weight:700; }
+.ds-bars-note .bad { color:#c62832; font-weight:700; }
+.ds-bars .ds-chart-wrap { flex:1; min-height:0; display:flex; }
+
+.ds-obars { display:flex; flex-direction:column; gap:8px; flex:1; min-height:0; }
+.ds-obars-note { font-size:12px; color:var(--ds-mute); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.ds-obars-note strong { color:var(--ds-navy); }
+.ds-obars-note .warn { color:#b45309; font-weight:700; }
+.ds-obars-legend { font-size:12px; color:#4b5563; display:flex; align-items:center; }
+.ds-obars-legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; }
+.ds-obars-list { flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding-right:4px; }
+.ds-obar { display:flex; align-items:center; gap:10px; }
+.ds-obar-name { width:64px; font-size:12px; font-weight:700; color:#374151; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:none; }
+.ds-obar-tracks { flex:1; display:flex; flex-direction:column; gap:3px; min-width:0; }
+.ds-obar-line { display:flex; align-items:center; gap:6px; height:10px; }
+.ds-obar-fill { height:10px; border-radius:3px; min-width:2px; }
+.ds-obar-fill.assigned { background:#9ec3f0; }
+.ds-obar-fill.done { background:#22c55e; }
+.ds-obar-line span { font-size:11px; color:#6b7a8d; line-height:10px; }
+
+/* 담당자 표 */
+.ds-officers-tools { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+.ds-search { border:1px solid #cfd6df; border-radius:8px; padding:8px 12px; font-size:13px; width:220px; font-family:inherit; }
+.ds-search:focus { outline:none; border-color:var(--ds-blue); }
+.ds-officers-count { font-size:12px; color:var(--ds-mute); }
+.ds-table-scroll { overflow-x:auto; }
+.ds-table { width:100%; border-collapse:collapse; font-size:13px; }
+.ds-table th, .ds-table td { padding:11px 10px; text-align:center; border-bottom:1px solid #eef1f5; white-space:nowrap; }
+.ds-table th.left, .ds-table td.left { text-align:left; }
+.ds-table thead th { background:#f5f7fa; color:#4b5563; font-weight:700; font-size:12px; padding:0; }
+.ds-table thead th button { width:100%; border:0; background:none; padding:11px 10px; font:inherit; color:inherit; font-weight:700; cursor:pointer; }
+.ds-table thead th.left button { text-align:left; }
+.ds-table thead th button:hover { background:#edf1f6; }
+.ds-sort { margin-left:4px; font-size:10px; color:#b6bdc8; }
+.ds-sort.on { color:var(--ds-blue); }
+.ds-table tbody tr { cursor:pointer; }
+.ds-table tbody tr:hover { background:#f6f9fd; }
+.ds-table tbody tr:focus-visible { outline:2px solid var(--ds-blue); outline-offset:-2px; }
+.ds-table-empty { color:#9aa3b0; padding:28px 0 !important; cursor:default; }
+.ds-person { display:inline-flex; align-items:center; gap:10px; }
+.ds-person-name { font-weight:700; color:var(--ds-navy); }
+.ds-rate { display:inline-flex; align-items:center; gap:8px; }
+.ds-rate-bar { width:70px; height:7px; background:#e8edf3; border-radius:4px; overflow:hidden; display:inline-block; }
+.ds-rate-bar span { display:block; height:100%; background:var(--ds-blue); border-radius:4px; }
+.ds-rate-val { width:46px; text-align:right; font-weight:700; }
+.ds-table.ds-mini th, .ds-table.ds-mini td { padding:8px 8px; font-size:12px; }
+.ds-table.ds-mini tbody tr { cursor:default; }
+.ds-table.ds-mini tbody tr:hover { background:none; }
+.ds-title-cell { max-width:220px; overflow:hidden; text-overflow:ellipsis; }
+.ds-badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700; background:#eef1f5; color:#516074; }
+.ds-badge.s-COMPLETED { background:#e6f4ea; color:#15803d; }
+.ds-badge.s-PROCESSING { background:#e8f0fb; color:#1555a4; }
+.ds-badge.s-ASSIGNED, .ds-badge.s-SUBMITTED { background:#fef3c7; color:#b45309; }
+.ds-badge.s-REJECTED { background:#f3e8ff; color:#7e22ce; }
+.ds-badge.overdue { background:#fdecee; color:#c62832; margin-left:4px; }
+
+/* 담당자 상세 모달 */
+.dash-modal.ds-modal { width:760px; max-height:88vh; overflow-y:auto; padding:24px 26px; }
+.ds-modal-head { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+.ds-modal-who { flex:1; min-width:0; }
+.ds-modal-name { font-size:17px; font-weight:800; color:var(--ds-navy); }
+.ds-modal-sub { font-size:12px; color:var(--ds-mute); margin-top:2px; }
+.ds-modal-close { border:0; background:none; font-size:18px; color:#6b7a8d; cursor:pointer; align-self:flex-start; }
+.ds-modal-metrics { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:8px; margin-bottom:6px; }
+.ds-modal-metrics div { background:#f5f7fa; border-radius:8px; padding:10px 10px; }
+.ds-modal-metrics span { display:block; font-size:11px; color:var(--ds-mute); margin-bottom:4px; }
+.ds-modal-metrics strong { font-size:14px; color:var(--ds-navy); }
+.ds-modal-title { font-size:13px; font-weight:800; color:var(--ds-navy); margin:18px 0 8px; }
+.ds-modal-title span { font-weight:500; color:var(--ds-mute); margin-left:6px; }
+.ds-modal-list { max-height:260px; overflow:auto; border:1px solid #eef1f5; border-radius:8px; }
+
+/* AI 분석 */
+.ds-ai-guide { background:#f5f7fa; border-radius:8px; padding:16px 18px; font-size:13px; color:#374151; line-height:1.6; }
+.ds-ai-guide p { margin:0 0 6px; }
+.ds-ai-guide .small { font-size:12px; color:var(--ds-mute); margin:0; }
+.ds-ai-loading { display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding:6px 0; }
+.ds-ai-loading strong { display:block; font-size:13px; color:var(--ds-navy); }
+.ds-ai-loading span { font-size:12px; color:var(--ds-mute); }
+.ds-spinner { width:26px; height:26px; border:3px solid #dbe4ef; border-top-color:var(--ds-blue); border-radius:50%; animation:ds-spin .9s linear infinite; }
+@keyframes ds-spin { to { transform:rotate(360deg); } }
+.ds-skeletons { width:100%; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+.ds-skeleton { height:84px; border-radius:8px; background:linear-gradient(90deg,#eef1f5 25%,#f7f9fb 50%,#eef1f5 75%); background-size:200% 100%; animation:ds-shimmer 1.4s infinite; }
+@keyframes ds-shimmer { to { background-position:-200% 0; } }
+.ds-ai-error { display:flex; align-items:center; justify-content:space-between; gap:12px; background:#fdecee; color:#b3262f; border:1px solid #f5c2c7; border-radius:8px; padding:12px 16px; font-size:13px; }
+.ds-ai-stale { background:#fff7e0; color:#8a5a00; border:1px solid #f3dfa2; border-radius:8px; padding:9px 13px; font-size:12px; margin-bottom:12px; }
+.ds-ai-overview { font-size:14px; font-weight:700; color:var(--ds-navy); line-height:1.6; margin-bottom:12px; }
+.ds-ai-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
+.ds-ai-section { border:1px solid var(--ds-line); border-radius:8px; padding:12px 14px; background:#fbfcfe; }
+.ds-ai-section-title { font-size:13px; font-weight:800; color:var(--ds-blue); margin-bottom:6px; }
+.ds-ai-section ul, .ds-ai-limits ul { margin:0; padding-left:17px; font-size:12.5px; color:#374151; line-height:1.65; }
+.ds-ai-limits { margin-top:12px; font-size:12px; color:#6b7a8d; }
+.ds-ai-limits strong { color:#4b5563; }
+.ds-ai-warn { margin-top:12px; background:#fff7e0; color:#8a5a00; border:1px solid #f3dfa2; border-radius:8px; padding:9px 13px; font-size:12px; }
+.ds-ai-foot { margin-top:12px; font-size:11px; color:#9aa3b0; }
+
+.ds-footnote { font-size:12px; color:var(--ds-mute); line-height:1.7; padding:2px 4px 8px; }
+.ds-footnote strong { color:#4b5563; }
+
+@media (max-width:1400px) { .ds-kpis { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+@media (max-width:1100px) {
+  .ds-trio { grid-template-columns:1fr; }
+  .ds-trio .ds-card { height:auto; min-height:360px; }
+  .ds-ai-grid, .ds-skeletons { grid-template-columns:1fr; }
+  .ds-modal-metrics { grid-template-columns:repeat(3, minmax(0,1fr)); }
+}
+@media (max-width:640px) { .ds-kpis { grid-template-columns:repeat(2, minmax(0,1fr)); } }

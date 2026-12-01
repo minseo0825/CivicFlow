@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.env
+.env.*
+package-lock.json
+node_modules/
+dist/
+.env
+.env.local
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+!.env.example
+
+# 로컬 DB 백업 (개인정보 포함, 절대 커밋 금지)
+backups/
+*.dump.sql
+*.dump.sql.sha256
+
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
